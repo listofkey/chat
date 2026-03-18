@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 
 import { apiRequest, streamRequest } from '@/api/client'
 import type { ChatMessage, ChatSession, StreamDonePayload, UsageSummary } from '@/types/chat'
+import { createLocalId } from '@/utils/id'
 
 function compareByUpdatedAt(a: ChatSession, b: ChatSession) {
   return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
@@ -14,7 +15,7 @@ function createTempMessage(sessionId: string, role: ChatMessage['role'], content
   const now = new Date().toISOString()
   _tempSeq += 1
   return {
-    id: `temp-${crypto.randomUUID()}`,
+    id: `temp-${createLocalId()}`,
     session_id: sessionId,
     sequence_number: _tempSeq,
     role,
