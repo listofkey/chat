@@ -58,6 +58,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate Docker Hub Secrets
+        run: |
+          test -n "${{ secrets.DOCKERHUB_USERNAME }}" || { echo "Missing secret: DOCKERHUB_USERNAME"; exit 1; }
+          test -n "${{ secrets.DOCKERHUB_TOKEN }}" || { echo "Missing secret: DOCKERHUB_TOKEN"; exit 1; }
+
       - name: Login to Docker Hub
         run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login "${{ env.REGISTRY }}" -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
 
@@ -95,6 +100,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Validate Deploy Secrets
+        run: |
+          test -n "${{ secrets.VPS_HOST }}" || { echo "Missing secret: VPS_HOST"; exit 1; }
+          test -n "${{ secrets.VPS_PORT }}" || { echo "Missing secret: VPS_PORT"; exit 1; }
+          test -n "${{ secrets.VPS_USER }}" || { echo "Missing secret: VPS_USER"; exit 1; }
+          test -n "${{ secrets.VPS_SSH_KEY }}" || { echo "Missing secret: VPS_SSH_KEY"; exit 1; }
+          test -n "${{ secrets.POSTGRES_PASSWORD }}" || { echo "Missing secret: POSTGRES_PASSWORD"; exit 1; }
+          test -n "${{ secrets.JWT_SECRET_KEY }}" || { echo "Missing secret: JWT_SECRET_KEY"; exit 1; }
+          test -n "${{ secrets.LLM_API_KEY }}" || { echo "Missing secret: LLM_API_KEY"; exit 1; }
+          test -n "${{ secrets.CORS_ORIGINS }}" || { echo "Missing secret: CORS_ORIGINS"; exit 1; }
+          test -n "${{ secrets.DOCKERHUB_USERNAME }}" || { echo "Missing secret: DOCKERHUB_USERNAME"; exit 1; }
+          test -n "${{ secrets.DOCKERHUB_TOKEN }}" || { echo "Missing secret: DOCKERHUB_TOKEN"; exit 1; }
 
       - name: Prepare SSH
         run: |
