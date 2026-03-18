@@ -126,7 +126,10 @@ jobs:
           scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=20 -P "${{ secrets.VPS_PORT }}" deploy/docker-compose.prod.yml "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/opt/jianchat/deploy/docker-compose.prod.yml"
 
       - name: Deploy to VPS
+        env:
+          APP_PORT_VALUE: ${{ secrets.APP_PORT }}
         run: |
+          APP_PORT_VALUE="${APP_PORT_VALUE:-8080}"
           ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=20 -p "${{ secrets.VPS_PORT }}" "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "
             set -e
             mkdir -p /opt/jianchat
@@ -134,7 +137,7 @@ jobs:
               printf '%s\n' 'BACKEND_IMAGE=${BACKEND_IMAGE}'
               printf '%s\n' 'FRONTEND_IMAGE=${FRONTEND_IMAGE}'
               printf '%s\n' 'IMAGE_TAG=${IMAGE_TAG}'
-              printf '%s\n' 'APP_PORT=80'
+              printf '%s\n' 'APP_PORT=${APP_PORT_VALUE}'
               printf '%s\n' 'APP_NAME=\"JianChat API\"'
               printf '%s\n' 'APP_ENV=production'
               printf '%s\n' 'CORS_ORIGINS=${{ secrets.CORS_ORIGINS }}'

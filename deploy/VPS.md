@@ -17,7 +17,7 @@ This project is set up for CI/CD deployment to a small `1C1G` VPS.
 - No source build on the VPS
 - Single backend worker
 - Postgres and Redis are memory-limited with conservative settings
-- Only port `80` is exposed publicly
+- Only the configured `APP_PORT` is exposed publicly
 
 ## VPS bootstrap
 
@@ -45,8 +45,11 @@ Set these repository secrets before enabling deploy:
 - `CORS_ORIGINS`
 - `DOCKERHUB_USERNAME`
 - `DOCKERHUB_TOKEN`
+- `APP_PORT` (optional, defaults to `8080`)
 
 `DOCKERHUB_TOKEN` should be a Docker Hub access token. If your images are public, you can remove the remote `docker login` step.
+
+If port `80` is already occupied by `nginx`, a panel, or another app, set `APP_PORT=8080` and access the service with `http://your-vps-ip:8080`.
 
 Create these Docker Hub repositories first:
 
