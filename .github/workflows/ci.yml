@@ -8,11 +8,10 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 env:
-  REGISTRY: ghcr.io
-  IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/jianchat
+  REGISTRY: docker.io
+  IMAGE_PREFIX: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/jianchat
   IMAGE_TAG: ${{ github.sha }}
 
 jobs:
@@ -59,8 +58,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Login to GHCR
-        run: echo "${{ github.token }}" | docker login "${{ env.REGISTRY }}" -u "${{ github.actor }}" --password-stdin
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login "${{ env.REGISTRY }}" -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
 
       - name: Build Backend Image
         run: |
@@ -114,33 +113,33 @@ jobs:
           ssh -p "${{ secrets.VPS_PORT }}" "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "
             set -e
             mkdir -p /opt/jianchat
-            cat > /opt/jianchat/.env <<'EOF'
-REGISTRY_IMAGE_PREFIX=${IMAGE_PREFIX}
-IMAGE_TAG=${IMAGE_TAG}
-APP_PORT=80
-APP_NAME=\"JianChat API\"
-APP_ENV=production
-CORS_ORIGINS=${{ secrets.CORS_ORIGINS }}
-POSTGRES_DB=jianchat
-POSTGRES_USER=root
-POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
-JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY }}
-JWT_ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=30
-REFRESH_TOKEN_EXPIRE_DAYS=14
-LLM_PROVIDER=openai-compatible
-LLM_BASE_URL=https://api.ikuncode.cc/v1
-LLM_API_KEY=${{ secrets.LLM_API_KEY }}
-LLM_MODEL=gpt-5.3-codex
-LLM_MAX_OUTPUT_TOKENS=4096
-LLM_REQUEST_TIMEOUT_SECONDS=120
-AUTO_INIT_DB=true
-CONTEXT_MESSAGE_WINDOW=10
-SUMMARY_TRIGGER_MESSAGES=16
-SESSION_CACHE_TTL_SECONDS=1800
-EOF
-            if [ -n '${{ secrets.GHCR_TOKEN }}' ]; then
-              echo '${{ secrets.GHCR_TOKEN }}' | docker login ghcr.io -u '${{ github.repository_owner }}' --password-stdin
+            {
+              printf '%s\n' 'REGISTRY_IMAGE_PREFIX=${IMAGE_PREFIX}'
+              printf '%s\n' 'IMAGE_TAG=${IMAGE_TAG}'
+              printf '%s\n' 'APP_PORT=80'
+              printf '%s\n' 'APP_NAME=\"JianChat API\"'
+              printf '%s\n' 'APP_ENV=production'
+              printf '%s\n' 'CORS_ORIGINS=${{ secrets.CORS_ORIGINS }}'
+              printf '%s\n' 'POSTGRES_DB=jianchat'
+              printf '%s\n' 'POSTGRES_USER=root'
+              printf '%s\n' 'POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}'
+              printf '%s\n' 'JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY }}'
+              printf '%s\n' 'JWT_ALGORITHM=HS256'
+              printf '%s\n' 'ACCESS_TOKEN_EXPIRE_MINUTES=30'
+              printf '%s\n' 'REFRESH_TOKEN_EXPIRE_DAYS=14'
+              printf '%s\n' 'LLM_PROVIDER=openai-compatible'
+              printf '%s\n' 'LLM_BASE_URL=https://api.ikuncode.cc/v1'
+              printf '%s\n' 'LLM_API_KEY=${{ secrets.LLM_API_KEY }}'
+              printf '%s\n' 'LLM_MODEL=gpt-5.3-codex'
+              printf '%s\n' 'LLM_MAX_OUTPUT_TOKENS=4096'
+              printf '%s\n' 'LLM_REQUEST_TIMEOUT_SECONDS=120'
+              printf '%s\n' 'AUTO_INIT_DB=true'
+              printf '%s\n' 'CONTEXT_MESSAGE_WINDOW=10'
+              printf '%s\n' 'SUMMARY_TRIGGER_MESSAGES=16'
+              printf '%s\n' 'SESSION_CACHE_TTL_SECONDS=1800'
+            } > /opt/jianchat/.env
+            if [ -n '${{ secrets.DOCKERHUB_TOKEN }}' ]; then
+              echo '${{ secrets.DOCKERHUB_TOKEN }}' | docker login docker.io -u '${{ secrets.DOCKERHUB_USERNAME }}' --password-stdin
             fi
             cd /opt/jianchat
             docker compose --env-file .env -f deploy/docker-compose.prod.yml pull

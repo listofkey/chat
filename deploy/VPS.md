@@ -4,7 +4,7 @@ This project is set up for CI/CD deployment to a small `1C1G` VPS.
 
 ## Architecture
 
-- GitHub Actions builds and pushes Docker images to GHCR
+- GitHub Actions builds and pushes Docker images to Docker Hub
 - The VPS only pulls images and restarts containers
 - The VPS runs:
   - `frontend` as static site + reverse proxy
@@ -43,9 +43,10 @@ Set these repository secrets before enabling deploy:
 - `JWT_SECRET_KEY`
 - `LLM_API_KEY`
 - `CORS_ORIGINS`
-- `GHCR_TOKEN`
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
 
-`GHCR_TOKEN` needs package read access on GHCR. If your packages are public, you can remove the remote `docker login` step.
+`DOCKERHUB_TOKEN` should be a Docker Hub access token. If your images are public, you can remove the remote `docker login` step.
 
 ## Deploy path
 
