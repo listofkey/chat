@@ -1,0 +1,2 @@
+# Backend dependencies are managed by `uv` through `pyproject.toml`.
+# Install with: `uv sync`

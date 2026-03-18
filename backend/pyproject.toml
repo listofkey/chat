@@ -1,0 +1,26 @@
+[project]
+name = "jianchat-backend"
+version = "0.1.0"
+description = "Backend service for JianChat"
+requires-python = ">=3.10"
+dependencies = [
+    "bcrypt==3.2.2",
+    "email-validator==2.2.0",
+    "fastapi==0.115.6",
+    "httpx==0.28.1",
+    "langchain-core==0.3.25",
+    "passlib[bcrypt]==1.7.4",
+    "psycopg[binary]==3.2.3",
+    "pydantic-settings==2.6.1",
+    "PyJWT==2.10.1",
+    "python-dotenv==1.0.1",
+    "redis==5.2.1",
+    "sqlalchemy==2.0.36",
+    "uvicorn[standard]==0.32.1",
+]
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+managed = true

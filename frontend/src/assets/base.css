@@ -1,0 +1,35 @@
+:root {
+  --app-bg: #050b14;
+  --app-surface: #0f172a;
+  --app-surface-soft: #111c31;
+  --app-border: rgba(148, 163, 184, 0.14);
+  --app-text: #f8fafc;
+  --app-text-muted: rgba(226, 232, 240, 0.72);
+  --app-accent: #67e8f9;
+  --app-accent-warm: #fde68a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--app-text);
+  background:
+    radial-gradient(circle at top left, rgba(8, 145, 178, 0.2), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.16), transparent 28%),
+    linear-gradient(135deg, #02050d 0%, #08101a 45%, #101826 100%);
+  line-height: 1.6;
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
