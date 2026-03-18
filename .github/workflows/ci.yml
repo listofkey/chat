@@ -11,7 +11,8 @@ permissions:
 
 env:
   REGISTRY: docker.io
-  IMAGE_PREFIX: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/jianchat
+  BACKEND_IMAGE: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/jianchat-backend
+  FRONTEND_IMAGE: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/jianchat-frontend
   IMAGE_TAG: ${{ github.sha }}
 
 jobs:
@@ -70,28 +71,28 @@ jobs:
         run: |
           docker build \
             -f backend/Dockerfile \
-            -t "${IMAGE_PREFIX}/backend:${IMAGE_TAG}" \
-            -t "${IMAGE_PREFIX}/backend:latest" \
+            -t "${BACKEND_IMAGE}:${IMAGE_TAG}" \
+            -t "${BACKEND_IMAGE}:latest" \
             .
 
       - name: Push Backend Image
         run: |
-          docker push "${IMAGE_PREFIX}/backend:${IMAGE_TAG}"
-          docker push "${IMAGE_PREFIX}/backend:latest"
+          docker push "${BACKEND_IMAGE}:${IMAGE_TAG}"
+          docker push "${BACKEND_IMAGE}:latest"
 
       - name: Build Frontend Image
         run: |
           docker build \
             -f frontend/Dockerfile \
             --build-arg VITE_API_BASE_URL=/api \
-            -t "${IMAGE_PREFIX}/frontend:${IMAGE_TAG}" \
-            -t "${IMAGE_PREFIX}/frontend:latest" \
+            -t "${FRONTEND_IMAGE}:${IMAGE_TAG}" \
+            -t "${FRONTEND_IMAGE}:latest" \
             ./frontend
 
       - name: Push Frontend Image
         run: |
-          docker push "${IMAGE_PREFIX}/frontend:${IMAGE_TAG}"
-          docker push "${IMAGE_PREFIX}/frontend:latest"
+          docker push "${FRONTEND_IMAGE}:${IMAGE_TAG}"
+          docker push "${FRONTEND_IMAGE}:latest"
 
   deploy:
     runs-on: ubuntu-latest
@@ -132,7 +133,8 @@ jobs:
             set -e
             mkdir -p /opt/jianchat
             {
-              printf '%s\n' 'REGISTRY_IMAGE_PREFIX=${IMAGE_PREFIX}'
+              printf '%s\n' 'BACKEND_IMAGE=${BACKEND_IMAGE}'
+              printf '%s\n' 'FRONTEND_IMAGE=${FRONTEND_IMAGE}'
               printf '%s\n' 'IMAGE_TAG=${IMAGE_TAG}'
               printf '%s\n' 'APP_PORT=80'
               printf '%s\n' 'APP_NAME=\"JianChat API\"'

@@ -48,6 +48,11 @@ Set these repository secrets before enabling deploy:
 
 `DOCKERHUB_TOKEN` should be a Docker Hub access token. If your images are public, you can remove the remote `docker login` step.
 
+Create these Docker Hub repositories first:
+
+- `your-dockerhub-name/jianchat-backend`
+- `your-dockerhub-name/jianchat-frontend`
+
 ## Deploy path
 
 The workflow deploys to:
